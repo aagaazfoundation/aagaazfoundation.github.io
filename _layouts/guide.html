@@ -1,0 +1,76 @@
+---
+layout: default
+---
+{%- comment -%}
+  The step-by-step guide. Every word comes from _data/guide.yml.
+  Without JavaScript, every step is listed and the buttons are links to the next step.
+  With JavaScript (assets/js/guide.js), one step shows at a time. Nothing is saved
+  and nothing is added to the web address.
+{%- endcomment -%}
+{%- assign t = site.data.ui[page.lang] | default: site.data.ui.en -%}
+{%- assign g = t.guide -%}
+{%- assign lang = page.lang | default: site.default_lang -%}
+<div class="band">
+  <div class="wrap">
+    {%- if page.eyebrow %}
+    <p class="eyebrow">{{ page.eyebrow }}</p>
+    {%- endif %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.summary %}
+    <p class="band__sub">{{ page.summary }}</p>
+    {%- endif %}
+  </div>
+</div>
+<div class="wrap layout">
+<div class="prose">
+{%- if page.legal %}{% include review-note.html %}{% endif %}
+{{ content }}
+<div class="guide" data-guide data-start="{{ site.data.guide.start }}">
+  <div class="guide__bar" data-guide-bar hidden>
+    <button type="button" class="guide__tool" data-guide-back hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></svg><span>{{ g.back }}</span></button>
+    <button type="button" class="guide__tool guide__tool--quiet" data-guide-restart hidden>{{ g.restart }}</button>
+  </div>
+  {%- for s in site.data.guide.steps %}
+  <section class="guide__step{% if s.question %} guide__step--ask{% endif %}" id="g-{{ s.id }}" data-step="{{ s.id }}" aria-labelledby="g-{{ s.id }}-title">
+    <h2 id="g-{{ s.id }}-title" tabindex="-1">{{ s.title[lang] | default: s.title.en }}</h2>
+    {%- if s.text %}
+    <div class="guide__text">{% assign _txt = s.text[lang] | default: s.text.en %}{% include guide-text.html text=_txt %}</div>
+    {%- endif %}
+    {%- if s.u18 %}
+    <div class="for-u18" data-tag="{{ t.tag_u18 }}">{% assign _txt = s.u18[lang] | default: s.u18.en %}{% include guide-text.html text=_txt %}</div>
+    {%- endif %}
+    {%- if s.adult %}
+    <div class="for-adult" data-tag="{{ t.tag_adult }}">{% assign _txt = s.adult[lang] | default: s.adult.en %}{% include guide-text.html text=_txt %}</div>
+    {%- endif %}
+    {%- if s.more %}
+    <ul class="guide__more">
+      {%- for m in s.more %}
+      {%- include find-page.html ref=m.ref %}
+      {%- if m.ref == "find-help" and site.directory.live != true %}{% assign found = nil %}{% endif %}
+      {%- if found %}
+      {%- capture _label %}{% if m.label %}{{ m.label[lang] | default: m.label.en }}{% else %}{{ found.card_title | default: found.title }}{% endif %}{% endcapture %}
+      <li><a href="{{ found.url | relative_url }}"><span>{{ _label }}</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if s.choices %}
+    {%- unless s.question %}
+    <p class="guide__next">{{ g.next_title }}</p>
+    {%- endunless %}
+    <ul class="guide__choices">
+      {%- for c in s.choices %}
+      <li><a class="guide__choice" href="#g-{{ c.go }}" data-go="{{ c.go }}"{% if c.age %} data-age="{{ c.age }}"{% endif %}>{{ c.label[lang] | default: c.label.en }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</div>
+{%- if page.last_updated %}
+<p class="updated">{{ t.last_updated }}: <time datetime="{{ page.last_updated | date: '%Y-%m-%d' }}">{{ page.last_updated | date: "%-d %B %Y" }}</time></p>
+{%- endif %}
+</div>
+{% include side-help.html %}
+</div>
+<script src="{{ '/assets/js/guide.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

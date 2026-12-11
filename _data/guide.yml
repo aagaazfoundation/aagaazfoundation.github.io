@@ -1,0 +1,677 @@
+# ─────────────────────────────────────────────────────────────
+#  STEP-BY-STEP GUIDE (the page at /guide/ and /hi/guide/)
+#  Every word of the guide lives in this file. Change the text
+#  after en: and hi: and commit. You never need to touch the code.
+#
+#  How a step works
+#    id:        the step's name. Lowercase, hyphens, no spaces. Choices point to it.
+#    question:  true for a step that only asks something (no "What next?" heading)
+#    title:     the heading
+#    text:      the main words. Markdown works: **bold**, - bullet points, [links](/law/).
+#    u18:       extra words shown only to people under 18 (optional)
+#    adult:     extra words shown only to people 18 or older (optional)
+#    more:      links to other pages of this site, by their ref (optional).
+#               label: is optional; without it the page's own title is used.
+#    choices:   the buttons. go: is the id of the step the button opens.
+#               age: u18 or adult makes the guide show only that age's notes from then on.
+#
+#  Helpline numbers: write %emergency%, %women%, %child%, %cyber%, %ncw%,
+#  %legal-aid% or %mental-health%. The site turns each one into the
+#  tap-to-call number from _data/helplines.yml, so a number is only ever typed once.
+#
+#  Keep this guide the same everywhere in India: national laws and national
+#  numbers only. Anything local goes through "Find help near you".
+#  When you change English text, change the Hindi too.
+#  Add Punjabi later with pa: lines next to hi: (see guides/HOW-TO-UPDATE.md).
+# ─────────────────────────────────────────────────────────────
+
+start: start
+
+steps:
+
+  # ── 1. The first question ───────────────────────────────────
+  - id: start
+    question: true
+    title:
+      en: "What is happening?"
+      hi: "क्या हो रहा है?"
+    text:
+      en: "Pick the one closest to you. You can go back at any time."
+      hi: "जो बात आपकी स्थिति से सबसे ज़्यादा मिलती है, उसे चुनें। आप कभी भी वापस जा सकते हैं।"
+    choices:
+      - label: { en: "I'm in danger right now", hi: "मैं अभी ख़तरे में हूँ" }
+        go: danger
+      - label: { en: "Something sexual happened to me that I didn't want", hi: "मेरे साथ मेरी मर्ज़ी के बिना कुछ यौन (sexual) हुआ है" }
+        go: age
+      - label: { en: "Someone is sharing, or threatening to share, private or fake pictures of me", hi: "कोई मेरी निजी या नकली तस्वीरें फैला रहा है, या फैलाने की धमकी दे रहा है" }
+        go: online
+      - label: { en: "I'm being sexually harassed at work, school or college", hi: "दफ़्तर, स्कूल या कॉलेज में मेरा यौन उत्पीड़न (sexual harassment) हो रहा है" }
+        go: harassment
+      - label: { en: "Someone told me this happened to them", hi: "किसी ने मुझे बताया कि उनके साथ ऐसा हुआ है" }
+        go: helping
+      - label: { en: "I just want to know my rights", hi: "मैं बस अपने अधिकार जानना चाहता/चाहती हूँ" }
+        go: rights
+
+  # ── 2. Danger ───────────────────────────────────────────────
+  - id: danger
+    title:
+      en: "Get help now"
+      hi: "अभी मदद लें"
+    text:
+      en: |
+        **Call %emergency%.** It is free, it works at any hour, and police and ambulance both come through it.
+
+        - If you are under 18, you can also call the Child Helpline on %child%
+        - Women can call the women's helpline on %women%
+        - If you can, go to a place with other people around you
+      hi: |
+        **%emergency% पर कॉल करें।** यह कॉल मुफ़्त है, हर समय चालू रहता है, और इसी नंबर से पुलिस और एम्बुलेंस दोनों आती हैं।
+
+        - अगर आपकी उम्र 18 से कम है, तो आप चाइल्ड हेल्पलाइन %child% पर भी कॉल कर सकते हैं
+        - महिलाएँ महिला हेल्पलाइन %women% पर कॉल कर सकती हैं
+        - अगर हो सके, तो ऐसी जगह चले जाएँ जहाँ आसपास और लोग हों
+    choices:
+      - label: { en: "I'm safe now. What next?", hi: "अब मैं सुरक्षित हूँ। आगे क्या करूँ?" }
+        go: age
+
+  # ── 3. Age ──────────────────────────────────────────────────
+  - id: age
+    question: true
+    title:
+      en: "How old are you?"
+      hi: "आपकी उम्र कितनी है?"
+    text:
+      en: "The steps are mostly the same. Some rights are different if you are under 18."
+      hi: "ज़्यादातर कदम सबके लिए एक जैसे हैं। लेकिन 18 साल से कम उम्र वालों के कुछ अधिकार अलग हैं।"
+    choices:
+      - label: { en: "I'm under 18", hi: "मेरी उम्र 18 से कम है" }
+        go: when
+        age: u18
+      - label: { en: "I'm 18 or older", hi: "मेरी उम्र 18 या उससे ज़्यादा है" }
+        go: when
+        age: adult
+      - label: { en: "I'd rather not say", hi: "मैं नहीं बताना चाहता/चाहती" }
+        go: when
+
+  # ── 4. When ─────────────────────────────────────────────────
+  - id: when
+    question: true
+    title:
+      en: "When did it happen?"
+      hi: "यह कब हुआ?"
+    text:
+      en: "This tells us what is most urgent for you."
+      hi: "इससे पता चलेगा कि आपके लिए सबसे पहले क्या करना ज़रूरी है।"
+    choices:
+      - label: { en: "In the last 5 days", hi: "पिछले 5 दिनों में" }
+        go: recent
+      - label: { en: "More than 5 days ago", hi: "5 दिन से ज़्यादा पहले" }
+        go: past
+      - label: { en: "It is still happening, for example at home", hi: "यह अब भी हो रहा है, जैसे घर पर" }
+        go: ongoing
+
+  # ── 5. In the last 5 days ───────────────────────────────────
+  - id: recent
+    title:
+      en: "See a doctor soon. It is free"
+      hi: "जल्दी डॉक्टर को दिखाएँ। इलाज मुफ़्त है"
+    text:
+      en: |
+        **It is not your fault.** Time matters now, for your health and for evidence.
+
+        - **Two medicines only work if you start them within 72 hours (3 days):** medicine to prevent HIV, and emergency contraception. Some types of emergency contraception work up to 120 hours (5 days). Ask the doctor for them
+        - After rape, or sexual assault of anyone under 18, **every hospital, government or private, must treat you free of cost**
+        - If you can, before a doctor sees you: don't bathe or wash, and don't change your clothes. If you already have, put the clothes in a paper bag, not plastic, and don't wash them
+        - **If you have already washed, go anyway.** Your account and any injuries still matter
+        - Keep messages, screenshots, call logs and photos. Don't delete anything
+      hi: |
+        **इसमें आपकी कोई ग़लती नहीं है।** अभी समय बहुत मायने रखता है, आपकी सेहत के लिए भी और सबूत के लिए भी।
+
+        - **दो दवाएँ तभी काम करती हैं जब 72 घंटे (3 दिन) के अंदर शुरू की जाएँ:** एचआईवी (HIV) से बचाने वाली दवा, और गर्भ ठहरने से रोकने वाली इमरजेंसी गोली। कुछ इमरजेंसी गोलियाँ 120 घंटे (5 दिन) तक काम करती हैं। डॉक्टर से ये दवाएँ माँगें
+        - बलात्कार (rape) के बाद, या 18 साल से कम उम्र के किसी भी बच्चे के साथ यौन हमले के बाद, **हर अस्पताल को, चाहे सरकारी हो या प्राइवेट, आपका इलाज मुफ़्त में करना होता है**
+        - डॉक्टर को दिखाने से पहले, अगर हो सके तो: नहाएँ नहीं, शरीर को धोएँ नहीं, और कपड़े न बदलें। अगर बदल चुके हैं, तो उन कपड़ों को बिना धोए काग़ज़ के थैले में रखें, प्लास्टिक की थैली में नहीं
+        - **अगर आप नहा चुके हैं, तब भी डॉक्टर के पास ज़रूर जाएँ।** आपकी बताई हुई बात और आपकी चोटें तब भी काम आती हैं
+        - मैसेज, स्क्रीनशॉट, कॉल की लिस्ट और फ़ोटो सँभालकर रखें। कुछ भी डिलीट न करें
+    more:
+      - ref: find-help
+        label: { en: "Find a hospital near you", hi: "अपने पास अस्पताल ढूँढें" }
+      - ref: first-steps
+    choices:
+      - label: { en: "What happens at the hospital?", hi: "अस्पताल में क्या होगा?" }
+        go: medical
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want to talk to someone first", hi: "मैं पहले किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+
+  # ── 6. More than 5 days ago ─────────────────────────────────
+  - id: past
+    title:
+      en: "It is not too late"
+      hi: "अभी भी देर नहीं हुई है"
+    text:
+      en: |
+        **It is not your fault,** and it does not matter how long ago it was.
+
+        - **There is no time limit for reporting rape.** Some less serious offences do have time limits, so speak to a lawyer early. A lawyer can be free (see below)
+        - You can still see a doctor and a counsellor, for your health and for support, whether or not you report
+        - Keep anything that shows what happened: messages, screenshots, call logs, and the names of anyone who saw or heard something
+      hi: |
+        **इसमें आपकी कोई ग़लती नहीं है,** और इससे कोई फ़र्क़ नहीं पड़ता कि यह कितने समय पहले हुआ।
+
+        - **बलात्कार (rape) की रिपोर्ट करने की कोई समय-सीमा नहीं है।** कुछ कम गंभीर अपराधों के लिए समय-सीमा होती है, इसलिए जल्दी किसी वकील से बात कर लें। वकील मुफ़्त भी मिल सकता है (नीचे देखें)
+        - रिपोर्ट करें या न करें, अपनी सेहत और सहारे के लिए आप अब भी डॉक्टर और काउंसलर के पास जा सकते हैं
+        - जो हुआ, उससे जुड़ी हर चीज़ सँभालकर रखें: मैसेज, स्क्रीनशॉट, कॉल की लिस्ट, और उन लोगों के नाम जिन्होंने कुछ देखा या सुना हो
+    u18:
+      en: "If you tell an adult, the law says they must tell the police. This rule exists to protect you, and **you will not get into trouble** for telling."
+      hi: "अगर आप किसी बड़े को बताते हैं, तो कानून के मुताबिक़ उन्हें पुलिस को बताना ही होगा। यह नियम आपकी सुरक्षा के लिए बना है, और बताने के लिए **आप किसी मुसीबत में नहीं पड़ेंगे।**"
+    choices:
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+      - label: { en: "What happens at a hospital?", hi: "अस्पताल में क्या होगा?" }
+        go: medical
+
+  # ── 7. Still happening ──────────────────────────────────────
+  - id: ongoing
+    title:
+      en: "If it is still happening"
+      hi: "अगर यह अब भी हो रहा है"
+    text:
+      en: |
+        You don't have to deal with this alone, and you don't have to wait for it to get worse. If you are in danger right now, call %emergency%.
+      hi: |
+        आपको यह अकेले नहीं झेलना है, और हालात और बिगड़ने का इंतज़ार भी नहीं करना है। अगर आप अभी ख़तरे में हैं, तो %emergency% पर कॉल करें।
+    u18:
+      en: |
+        - Tell someone you trust outside your home, like your school counsellor or a teacher, or call the Child Helpline on %child%
+        - The police must inform the **Child Welfare Committee**, whose job is to make sure you are safe and cared for. **If the person hurting you is at home,** the committee makes sure someone else looks after you
+        - **You will not get into trouble** for telling someone or for reporting
+      hi: |
+        - घर के बाहर किसी भरोसे के व्यक्ति को बताएँ, जैसे अपने स्कूल के काउंसलर या किसी टीचर को, या चाइल्ड हेल्पलाइन %child% पर कॉल करें
+        - पुलिस को **बाल कल्याण समिति (Child Welfare Committee)** को ख़बर देनी होती है। इस समिति का काम है यह पक्का करना कि आप सुरक्षित रहें और आपकी देखभाल हो। **अगर आपको नुकसान पहुँचाने वाला व्यक्ति घर पर ही है,** तो समिति यह पक्का करती है कि कोई और आपकी देखभाल करे
+        - किसी को बताने या रिपोर्ट करने के लिए **आप किसी मुसीबत में नहीं पड़ेंगे**
+    adult:
+      en: |
+        - **If it is your husband, or someone you live with as family,** the Domestic Violence Act can help. A Magistrate can order them to stop, let you keep living in your home, and make them pay you money to live on
+        - A Protection Officer, a One Stop Centre or a free lawyer can help you apply. The women's helpline on %women% can tell you where to go
+        - **If it is your husband,** the law has a gap on rape. Read [what the law says](/law/adults/) before you decide
+      hi: |
+        - **अगर यह आपके पति कर रहे हैं, या घर का कोई ऐसा सदस्य जिसके साथ आप रहती हैं,** तो घरेलू हिंसा कानून (Domestic Violence Act) आपकी मदद कर सकता है। मजिस्ट्रेट उन्हें यह सब बंद करने का आदेश दे सकते हैं, आपको अपने घर में रहने का हक़ दिला सकते हैं, और उनसे आपको गुज़ारे के लिए पैसे दिलवा सकते हैं
+        - प्रोटेक्शन ऑफ़िसर, वन स्टॉप सेंटर या मुफ़्त वकील अर्ज़ी देने में आपकी मदद कर सकते हैं। महिला हेल्पलाइन %women% आपको बता सकती है कि कहाँ जाना है
+        - **अगर यह आपके पति कर रहे हैं,** तो बलात्कार (rape) के मामले में कानून में एक कमी है। कोई फ़ैसला लेने से पहले [कानून क्या कहता है](/hi/law/adults/) ज़रूर पढ़ें
+    more:
+      - ref: find-help
+      - ref: helping
+        label: { en: "Show this to someone you trust", hi: "यह पेज किसी भरोसे के व्यक्ति को दिखाएँ" }
+    choices:
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+
+  # ── 8. At the hospital ──────────────────────────────────────
+  - id: medical
+    title:
+      en: "At the hospital"
+      hi: "अस्पताल में"
+    text:
+      en: |
+        - **Every hospital, government or private, must treat a survivor of rape or child sexual abuse straight away and free of cost.** Refusing is a crime
+        - **You do not need a police report first**
+        - For the examination used as evidence, **a government hospital is best.** The law says a government doctor should do it where one is available
+        - **Nothing is done without your consent.** You can agree to some parts of an examination and refuse others, and you can stop at any point
+        - You can ask for a woman doctor, and someone you trust can be in the room
+        - If it was in the last 3 days, ask for medicine to prevent HIV and for emergency contraception
+        - **The "two-finger test" is banned.** No doctor is allowed to do it
+      hi: |
+        - **जिसके साथ बलात्कार (rape) या बाल यौन शोषण हुआ हो, उसका इलाज हर अस्पताल को तुरंत और मुफ़्त करना होता है, चाहे अस्पताल सरकारी हो या प्राइवेट।** इलाज से मना करना अपराध है
+        - **इलाज के लिए पहले पुलिस में रिपोर्ट करना ज़रूरी नहीं है**
+        - जो जाँच सबूत के तौर पर काम आएगी, उसके लिए **सरकारी अस्पताल सबसे अच्छा है।** कानून कहता है कि जहाँ सरकारी डॉक्टर मिल सके, वहाँ यह जाँच वही करें
+        - **आपकी सहमति (हाँ) के बिना कोई जाँच नहीं की जाती।** आप जाँच के कुछ हिस्सों के लिए हाँ कह सकते हैं और बाक़ी के लिए मना कर सकते हैं। आप जाँच को किसी भी समय रुकवा सकते हैं
+        - आप कह सकते हैं कि आपकी जाँच महिला डॉक्टर करें। आपके भरोसे का कोई व्यक्ति कमरे में आपके साथ रह सकता है
+        - अगर यह पिछले 3 दिनों में हुआ है, तो एचआईवी (HIV) से बचाने वाली दवा और इमरजेंसी गोली माँगें
+        - **"टू-फ़िंगर टेस्ट" पर रोक है।** कोई भी डॉक्टर यह टेस्ट नहीं कर सकता
+    u18:
+      en: "A doctor can examine and treat you before any police report has been made. If you are a girl, a woman doctor examines you. The doctor will inform the police."
+      hi: "पुलिस में रिपोर्ट होने से पहले भी डॉक्टर आपकी जाँच और इलाज कर सकते हैं। अगर आप लड़की हैं, तो आपकी जाँच महिला डॉक्टर ही करेंगी। डॉक्टर पुलिस को ख़बर देंगे।"
+    adult:
+      en: "The hospital has to inform the police, but **you still choose** whether to make a complaint or give a statement."
+      hi: "अस्पताल को पुलिस को ख़बर देनी होती है। लेकिन शिकायत करनी है या नहीं, और बयान देना है या नहीं, यह **तब भी आप ही तय करेंगे।**"
+    more:
+      - ref: find-help
+        label: { en: "Find a government hospital near you", hi: "अपने पास सरकारी अस्पताल ढूँढें" }
+      - ref: law-rights
+    choices:
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+
+  # ── 9. The police ───────────────────────────────────────────
+  - id: police
+    title:
+      en: "Reporting to the police"
+      hi: "पुलिस में रिपोर्ट करना"
+    text:
+      en: |
+        An FIR (First Information Report) is the written police record that starts an investigation.
+
+        - **You can file it at any police station, wherever it happened.** This is called a Zero FIR. The police pass it to the right station afterwards
+        - **You get a free copy**
+        - Your complaint must be written down by a **woman police officer**
+
+        When you give your statement:
+
+        - Take your time. You can ask for breaks
+        - Say everything you remember, even small things or things that feel embarrassing
+        - It is fine to say "I don't know" or "I don't remember". Don't guess
+        - Ask for it to be read back to you before you sign anything, and correct anything that is wrong
+      hi: |
+        FIR (प्रथम सूचना रिपोर्ट) पुलिस की लिखी हुई वह रिपोर्ट है जिससे जाँच शुरू होती है।
+
+        - **आप किसी भी थाने में FIR लिखवा सकते हैं, चाहे घटना कहीं भी हुई हो।** इसे ज़ीरो FIR कहते हैं। पुलिस बाद में इसे सही थाने में भेज देती है
+        - **आपको FIR की एक कॉपी मुफ़्त मिलती है**
+        - आपकी शिकायत एक **महिला पुलिस अधिकारी** को ही लिखनी होती है
+
+        जब आप बयान (statement) दें:
+
+        - जल्दबाज़ी न करें। आप बीच में थोड़ी देर रुकने को कह सकते हैं
+        - जो भी याद है, सब बताएँ। छोटी बातें भी, और वे बातें भी जिन्हें कहने में शर्म आती हो
+        - "मुझे नहीं पता" या "मुझे याद नहीं" कहना बिल्कुल ठीक है। अंदाज़े से कुछ न कहें
+        - किसी भी काग़ज़ पर दस्तख़त (साइन) करने से पहले कहें कि आपका बयान आपको पढ़कर सुनाया जाए। जो ग़लत लिखा हो, उसे ठीक करवाएँ
+    u18:
+      en: |
+        - You don't have to go to a police station. An officer comes to **your home or a place you choose**
+        - The officer should be a woman, and **should not be in uniform**
+        - A parent or someone you trust can be with you
+        - You must **never be kept at a police station overnight**
+      hi: |
+        - आपको थाने नहीं जाना पड़ेगा। पुलिस अधिकारी **आपके घर या आपकी चुनी हुई जगह** पर आएँगी
+        - अधिकारी महिला होनी चाहिए, और उन्हें **वर्दी में नहीं आना चाहिए**
+        - आपके माता-पिता या आपके भरोसे का कोई व्यक्ति आपके साथ रह सकता है
+        - आपको **रात में कभी भी थाने में नहीं रोका जा सकता**
+    adult:
+      en: |
+        - If you are reporting rape, your statement is recorded **at your home or a place you choose,** by a woman officer as far as possible. A parent, relative or social worker can be with you
+        - The police cannot make a woman come to a police station to be questioned, unless she chooses to go
+        - **There is no time limit for reporting rape**
+
+        If you are a man or a transgender adult, the rape laws give you less, but other laws can still help. Call the legal aid helpline on %legal-aid% and ask what applies to you.
+      hi: |
+        - अगर आप बलात्कार की रिपोर्ट कर रही हैं, तो आपका बयान **आपके घर पर या आपकी चुनी हुई जगह पर** लिया जाता है, और जहाँ तक हो सके, एक महिला अधिकारी ही लेती हैं। आपके माता-पिता, कोई रिश्तेदार या सामाजिक कार्यकर्ता आपके साथ रह सकते हैं
+        - पुलिस किसी महिला को पूछताछ के लिए थाने आने पर मजबूर नहीं कर सकती, जब तक वह ख़ुद थाने जाना न चाहे
+        - **बलात्कार की रिपोर्ट करने की कोई समय-सीमा नहीं है**
+
+        अगर आप पुरुष या ट्रांसजेंडर हैं और आपकी उम्र 18 या उससे ज़्यादा है, तो बलात्कार के कानून आपको कम सुरक्षा देते हैं, लेकिन दूसरे कानून फिर भी मदद कर सकते हैं। कानूनी सहायता हेल्पलाइन %legal-aid% पर कॉल करके पूछें कि आप पर क्या लागू होता है।
+    more:
+      - ref: find-help
+        label: { en: "Find a police station near you", hi: "अपने पास थाना ढूँढें" }
+    choices:
+      - label: { en: "The police won't register my complaint", hi: "पुलिस मेरी शिकायत नहीं लिख रही" }
+        go: refused
+      - label: { en: "What happens after I report?", hi: "रिपोर्ट करने के बाद क्या होगा?" }
+        go: after
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+
+  # ── 10. Police refuse ───────────────────────────────────────
+  - id: refused
+    title:
+      en: "If the police refuse to register it"
+      hi: "अगर पुलिस शिकायत लिखने से मना करे"
+    text:
+      en: |
+        **For rape and most sexual offences, an officer who refuses to record your complaint is committing an offence.**
+
+        1. **Try another police station.** You can file at any station, wherever it happened
+        2. **Write to the Superintendent of Police (SP)** of the district
+        3. **If that does not work, you can go to a Magistrate**
+
+        Free legal aid can help you with steps 2 and 3. Call %legal-aid%.
+      hi: |
+        **बलात्कार और ज़्यादातर यौन अपराधों में, शिकायत लिखने से मना करना पुलिस अधिकारी के लिए ख़ुद एक अपराध है।**
+
+        1. **किसी दूसरे थाने में जाएँ।** आप किसी भी थाने में शिकायत लिखवा सकते हैं, चाहे घटना कहीं भी हुई हो
+        2. **ज़िले के पुलिस अधीक्षक (SP) को लिखकर शिकायत भेजें**
+        3. **अगर वहाँ भी बात न बने, तो आप मजिस्ट्रेट के पास जा सकते हैं**
+
+        दूसरे और तीसरे कदम में मुफ़्त कानूनी सहायता आपकी मदद कर सकती है। %legal-aid% पर कॉल करें।
+    choices:
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+
+  # ── 11. A free lawyer ───────────────────────────────────────
+  - id: lawyer
+    title:
+      en: "Get a free lawyer"
+      hi: "मुफ़्त वकील पाएँ"
+    text:
+      en: |
+        - **Every woman and every child is entitled to a free lawyer, whatever their income.** There is nothing to prove and nothing to pay
+        - Others can also qualify, including people with disabilities, members of Scheduled Castes and Scheduled Tribes, and people on low incomes
+        - **Call the legal aid helpline on %legal-aid%,** or ask at the District Legal Services Authority (DLSA) at your district court
+        - Legal aid can also help if the police refuse to register your complaint
+
+        **You may also be able to get money from the government.** This is called compensation. It does not depend on the person being punished, and part of it can be paid before the case ends. Apply as early as you can: the Legal Services Authority can help you with the form.
+      hi: |
+        - **हर महिला और हर बच्चे को मुफ़्त वकील पाने का अधिकार है, चाहे उनकी कमाई कितनी भी हो।** इसके लिए आपको कुछ साबित नहीं करना पड़ता और कोई पैसा नहीं देना पड़ता
+        - कुछ और लोगों को भी मुफ़्त वकील मिल सकता है, जैसे दिव्यांग लोग, अनुसूचित जाति और अनुसूचित जनजाति के लोग, और कम कमाई वाले लोग
+        - **कानूनी सहायता हेल्पलाइन %legal-aid% पर कॉल करें,** या अपनी ज़िला अदालत में ज़िला विधिक सेवा प्राधिकरण (DLSA) के दफ़्तर में पूछें
+        - अगर पुलिस आपकी शिकायत लिखने से मना कर दे, तब भी यहाँ से आपको मदद मिल सकती है
+
+        **आपको सरकार की तरफ़ से पैसे भी मिल सकते हैं। इसे मुआवज़ा (compensation) कहते हैं।** आरोपी को सज़ा न भी हो, तब भी मुआवज़ा मिल सकता है, और इसका कुछ हिस्सा केस ख़त्म होने से पहले भी मिल सकता है। जितनी जल्दी हो सके, अर्ज़ी दे दें: विधिक सेवा प्राधिकरण के लोग फ़ॉर्म भरने में आपकी मदद कर सकते हैं।
+    more:
+      - ref: find-help
+        label: { en: "Find free legal help near you", hi: "अपने पास मुफ़्त कानूनी मदद ढूँढें" }
+      - ref: law-rights
+    choices:
+      - label: { en: "What happens after I report?", hi: "रिपोर्ट करने के बाद क्या होगा?" }
+        go: after
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+
+  # ── 12. After reporting ─────────────────────────────────────
+  - id: after
+    title:
+      en: "What happens after you report"
+      hi: "रिपोर्ट करने के बाद क्या होता है"
+    text:
+      en: |
+        - **A Magistrate will also record your statement**
+        - **Your name stays private.** Nobody may publish your name, photo, address, school or anything else that could identify you. Doing it is a crime
+        - Rape trials and cases involving children are heard in a **closed court.** The public and the press are not let in
+        - Cases often take a long time. Lean on someone you trust, and on your lawyer
+      hi: |
+        - **एक मजिस्ट्रेट भी आपका बयान लेंगे**
+        - **आपका नाम छिपाकर रखा जाता है।** कोई भी आपका नाम, फ़ोटो, पता, स्कूल या ऐसी कोई बात नहीं छाप सकता जिससे पता चले कि आप कौन हैं। ऐसा करना अपराध है
+        - बलात्कार के केस और बच्चों से जुड़े केस की सुनवाई **बंद कमरे में** होती है। आम लोग और मीडिया वाले अंदर नहीं आ सकते
+        - केस में अक्सर काफ़ी समय लगता है। किसी भरोसे के व्यक्ति और अपने वकील का सहारा लें
+    u18:
+      en: |
+        - Your case goes to a **Special Court** set up for children
+        - **You will not have to see the person who hurt you.** The court uses a screen or a video link
+        - You can take breaks, and you should not be called back again and again
+        - **You can have a support person** to help you through the whole process
+      hi: |
+        - आपका केस बच्चों के लिए बनी **स्पेशल कोर्ट** में जाता है
+        - **आपको उस व्यक्ति को नहीं देखना पड़ेगा जिसने आपको नुकसान पहुँचाया।** अदालत बीच में पर्दा लगाती है या वीडियो लिंक से बात करवाती है
+        - आप बीच में रुकने को कह सकते हैं, और आपको बार-बार अदालत नहीं बुलाया जाना चाहिए
+        - पूरे केस के दौरान मदद के लिए **आपके साथ एक सहायक व्यक्ति (support person) रह सकता है**
+    adult:
+      en: "The Magistrate who records your statement should be a woman where possible. In court, you can ask for arrangements such as a screen or a video link, so that you don't have to face the accused."
+      hi: "जहाँ तक हो सके, आपका बयान एक महिला मजिस्ट्रेट लेती हैं। अदालत में आप कह सकती हैं कि बीच में पर्दा लगाया जाए या वीडियो लिंक से गवाही ली जाए, ताकि आपको आरोपी के सामने न आना पड़े।"
+    more:
+      - ref: law-rights
+    choices:
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+
+  # ── 13. Talk to someone ─────────────────────────────────────
+  - id: talk
+    title:
+      en: "Talk to someone"
+      hi: "किसी से बात करें"
+    text:
+      en: |
+        You don't have to decide anything today. Talking it through can help you work out what you want.
+
+        - **Women's helpline:** %women%, 24 hours
+        - **National Commission for Women:** %ncw%, for women 18 and older. Free counselling and help with complaints
+        - **Child Helpline:** %child%, if you are under 18, 24 hours
+        - **Tele-MANAS:** %mental-health%, free mental health support, 24 hours
+
+        Many districts have a **One Stop Centre** for women and girls. It can help with medical care, the police, a lawyer and counselling in one place. The women's helpline can tell you where yours is.
+      hi: |
+        आज ही कोई फ़ैसला लेना ज़रूरी नहीं है। किसी से बात करने से यह समझने में मदद मिलती है कि आप क्या चाहते हैं।
+
+        - **महिला हेल्पलाइन:** %women%, 24 घंटे
+        - **राष्ट्रीय महिला आयोग:** %ncw%, 18 साल या उससे ज़्यादा उम्र की महिलाओं के लिए। मुफ़्त काउंसलिंग और शिकायत करने में मदद
+        - **चाइल्ड हेल्पलाइन:** %child%, अगर आपकी उम्र 18 से कम है, 24 घंटे
+        - **टेली-मानस (Tele-MANAS):** %mental-health%, मन की परेशानी के लिए मुफ़्त मदद, 24 घंटे
+
+        कई ज़िलों में महिलाओं और लड़कियों के लिए एक **वन स्टॉप सेंटर (One Stop Centre)** होता है। वहाँ एक ही जगह पर इलाज, पुलिस, वकील और काउंसलिंग में मदद मिल सकती है। महिला हेल्पलाइन आपको बता सकती है कि आपके ज़िले का सेंटर कहाँ है।
+    u18:
+      en: "If you tell an adult or the Child Helpline what happened, they will need to report it. That is to protect you, and you will not get into trouble."
+      hi: "अगर आप किसी बड़े को या चाइल्ड हेल्पलाइन को बताते हैं कि क्या हुआ, तो उन्हें इसकी रिपोर्ट करनी होगी। यह आपकी सुरक्षा के लिए है, और आप किसी मुसीबत में नहीं पड़ेंगे।"
+    more:
+      - ref: find-help
+        label: { en: "Find a One Stop Centre or counsellor near you", hi: "अपने पास वन स्टॉप सेंटर या काउंसलर ढूँढें" }
+    choices:
+      - label: { en: "What happens at a hospital?", hi: "अस्पताल में क्या होगा?" }
+        go: medical
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+
+  # ── 14. Online ──────────────────────────────────────────────
+  - id: online
+    title:
+      en: "If someone shares or threatens to share pictures of you"
+      hi: "अगर कोई आपकी तस्वीरें फैलाए या फैलाने की धमकी दे"
+    text:
+      en: |
+        **You are the one being harmed. You are not in trouble.** This is true even if you sent the picture yourself, and even if the image is fake.
+
+        1. **Don't pay, and don't send anything more.** It usually leads to more demands
+        2. **Don't delete anything.** Screenshot the messages, the profile and the link, with the date showing, before you block the person
+        3. **Report it on the app or website.** Platforms must take down intimate or fake sexual images of you within 2 hours of your complaint
+        4. **Report it as a cybercrime** at [cybercrime.gov.in](https://cybercrime.gov.in), or call %cyber%. You can also go to any police station
+        5. **Stop it spreading** with a free tool. The image never leaves your phone. If you were under 18 in the image: [Take It Down](https://takeitdown.ncmec.org). If you were 18 or older: [StopNCII.org](https://stopncii.org)
+      hi: |
+        **ग़लत आपके साथ हो रहा है। आप किसी मुसीबत में नहीं पड़ेंगे।** तस्वीर आपने ख़ुद भेजी हो, तब भी यही सच है। तस्वीर नकली हो, तब भी यही सच है।
+
+        1. **पैसे न दें, और कोई और तस्वीर न भेजें।** इससे उनकी माँगें आम तौर पर और बढ़ जाती हैं
+        2. **कुछ भी डिलीट न करें।** उस व्यक्ति को ब्लॉक करने से पहले मैसेज, प्रोफ़ाइल और लिंक के स्क्रीनशॉट ले लें, ताकि उनमें तारीख़ दिखे
+        3. **उस ऐप या वेबसाइट पर रिपोर्ट करें।** आपकी शिकायत के 2 घंटे के अंदर उन्हें आपकी निजी या नकली अश्लील तस्वीरें हटानी होती हैं
+        4. **साइबर क्राइम में शिकायत करें:** [cybercrime.gov.in](https://cybercrime.gov.in) पर, या %cyber% पर कॉल करके। आप किसी भी थाने में जाकर भी शिकायत कर सकते हैं
+        5. **किसी मुफ़्त वेबसाइट से तस्वीर को फैलने से रोकें।** आपकी तस्वीर आपके फ़ोन से बाहर नहीं जाती। अगर तस्वीर में आपकी उम्र 18 से कम थी: [Take It Down](https://takeitdown.ncmec.org)। अगर 18 या उससे ज़्यादा थी: [StopNCII.org](https://stopncii.org)
+    u18:
+      en: "Tell a trusted adult or call the Child Helpline on %child%. The adult will need to report it, and that is to protect you."
+      hi: "किसी भरोसे के बड़े व्यक्ति को बताएँ, या चाइल्ड हेल्पलाइन %child% पर कॉल करें। उन्हें इसकी रिपोर्ट करनी होगी, और यह आपकी सुरक्षा के लिए है।"
+    more:
+      - ref: online
+    choices:
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+
+  # ── 15. Harassment at work, school or college ───────────────
+  - id: harassment
+    question: true
+    title:
+      en: "Where is it happening?"
+      hi: "यह कहाँ हो रहा है?"
+    choices:
+      - label: { en: "At work", hi: "काम की जगह पर" }
+        go: work
+      - label: { en: "At college or university", hi: "कॉलेज या यूनिवर्सिटी में" }
+        go: work
+      - label: { en: "At school, or I'm under 18", hi: "स्कूल में, या मेरी उम्र 18 से कम है" }
+        go: school
+        age: u18
+
+  - id: work
+    title:
+      en: "Harassment at work or college"
+      hi: "दफ़्तर या कॉलेज में उत्पीड़न"
+    text:
+      en: |
+        **You can complain inside your workplace or college, go to the police, or both.** Sexual harassment is also a crime.
+
+        - **Every workplace with 10 or more employees must have an Internal Committee.** If there are fewer, or your complaint is against the employer, go to the **Local Committee** for your district
+        - **Colleges and universities** must have an Internal Complaints Committee
+        - **Put it in writing within 3 months** of the incident, or of the last one. The committee can allow 3 more months if you had a good reason for the delay, and it must help you write the complaint
+        - The inquiry must finish within 90 days, and your name must be kept confidential
+        - You can also file online on the government's SHe-Box portal: [shebox.wcd.gov.in](https://shebox.wcd.gov.in)
+
+        Keep a record whatever you decide: dates, what was said or done, screenshots, and who saw it.
+
+        This law (the POSH Act) protects women. If you are a man or transgender, ask your college or employer for its own rules: many cover everyone.
+      hi: |
+        **आप अपने दफ़्तर या कॉलेज के अंदर शिकायत कर सकती हैं, पुलिस के पास जा सकती हैं, या दोनों कर सकती हैं।** यौन उत्पीड़न (sexual harassment) एक अपराध भी है।
+
+        - **जिस भी काम की जगह पर 10 या उससे ज़्यादा कर्मचारी हैं, वहाँ एक इंटरनल कमेटी (Internal Committee) होनी ही चाहिए।** अगर कर्मचारी इससे कम हैं, या शिकायत मालिक के ख़िलाफ़ है, तो अपने ज़िले की **लोकल कमेटी (Local Committee)** के पास जाएँ
+        - **कॉलेज और यूनिवर्सिटी** में भी शिकायत सुनने वाली एक कमेटी (Internal Complaints Committee) होनी चाहिए
+        - **घटना के 3 महीने के अंदर लिखकर शिकायत करें,** या आख़िरी घटना के 3 महीने के अंदर। देर की कोई ठीक वजह हो, तो कमेटी 3 महीने और दे सकती है। शिकायत लिखने में कमेटी को आपकी मदद करनी होती है
+        - जाँच 90 दिनों के अंदर पूरी होनी चाहिए, और आपका नाम गुप्त रखा जाना चाहिए
+        - आप सरकार के SHe-Box पोर्टल पर ऑनलाइन भी शिकायत कर सकती हैं: [shebox.wcd.gov.in](https://shebox.wcd.gov.in)
+
+        आप कुछ भी तय करें, सब कुछ लिखकर रखें: तारीख़ें, क्या कहा या किया गया, स्क्रीनशॉट, और किसने देखा।
+
+        यह कानून (POSH कानून) महिलाओं की सुरक्षा के लिए है। अगर आप पुरुष या ट्रांसजेंडर हैं, तो अपने कॉलेज या दफ़्तर से उनके नियम दिखाने को कहें: कई जगह के नियम सब पर लागू होते हैं।
+    more:
+      - ref: law-work
+    choices:
+      - label: { en: "I want to report it to the police", hi: "मैं पुलिस में रिपोर्ट करना चाहता/चाहती हूँ" }
+        go: police
+      - label: { en: "I want a free lawyer", hi: "मुझे मुफ़्त वकील चाहिए" }
+        go: lawyer
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+
+  - id: school
+    title:
+      en: "If you are under 18"
+      hi: "अगर आपकी उम्र 18 से कम है"
+    text:
+      en: |
+        Sexual harassment of anyone under 18 is covered by POCSO, a law that protects every child, whatever their gender.
+
+        - **Tell your school counsellor, a teacher you trust or the school's sexual harassment committee,** or call the Child Helpline on %child%
+        - Once you tell an adult, they must report it to the police. **You will not get into trouble** for telling
+        - Keep anything that shows what happened: messages, screenshots, and who saw it
+      hi: |
+        18 साल से कम उम्र के किसी भी व्यक्ति के साथ यौन उत्पीड़न POCSO कानून के तहत आता है। यह कानून हर बच्चे को बचाता है, चाहे वह लड़का हो, लड़की हो या कोई और।
+
+        - **अपने स्कूल के काउंसलर, किसी भरोसे के टीचर या स्कूल की यौन उत्पीड़न कमेटी को बताएँ,** या चाइल्ड हेल्पलाइन %child% पर कॉल करें
+        - किसी बड़े को बताने के बाद, उन्हें पुलिस को रिपोर्ट करनी ही होगी। बताने के लिए **आप किसी मुसीबत में नहीं पड़ेंगे**
+        - जो हुआ, उससे जुड़ी हर चीज़ सँभालकर रखें: मैसेज, स्क्रीनशॉट, और किसने देखा
+    more:
+      - ref: law-under-18
+    choices:
+      - label: { en: "What happens if it is reported?", hi: "रिपोर्ट होने पर क्या होगा?" }
+        go: police
+      - label: { en: "I want to talk to someone", hi: "मैं किसी से बात करना चाहता/चाहती हूँ" }
+        go: talk
+
+  # ── 16. Someone told me ─────────────────────────────────────
+  - id: helping
+    question: true
+    title:
+      en: "How old is the person who told you?"
+      hi: "जिसने आपको बताया, उनकी उम्र कितनी है?"
+    choices:
+      - label: { en: "Under 18", hi: "18 से कम" }
+        go: help-them
+        age: u18
+      - label: { en: "18 or older", hi: "18 या उससे ज़्यादा" }
+        go: help-them
+        age: adult
+      - label: { en: "I don't know", hi: "मुझे नहीं पता" }
+        go: help-them
+
+  - id: help-them
+    title:
+      en: "How to help them"
+      hi: "उनकी मदद कैसे करें"
+    text:
+      en: |
+        If they chose to tell you, they trust you. How you react in the first minute matters more than knowing the law.
+
+        - "I believe you."
+        - "It's not your fault."
+        - "What do you need right now?"
+        {: .say}
+
+        - Don't ask "Why didn't you say no?" or "What were you wearing?"
+        - Don't push for details, and don't confront the person who did it
+        - Don't post about it or tell other people
+        {: .dont}
+
+        If they are in danger, call %emergency%. If it happened in the last few days, time matters for medical care and evidence. Offer to go with them.
+      hi: |
+        अगर उन्होंने आपको बताया है, तो उन्हें आप पर भरोसा है। उस पहले एक मिनट में आप कैसे पेश आते हैं, यह कानून की जानकारी से ज़्यादा मायने रखता है।
+
+        - "मुझे तुम्हारी बात पर पूरा यक़ीन है।"
+        - "इसमें तुम्हारी कोई ग़लती नहीं है।"
+        - "अभी तुम्हें किस चीज़ की ज़रूरत है?"
+        {: .say}
+
+        - यह न पूछें कि "तुमने मना क्यों नहीं किया?" या "तुमने क्या पहना था?"
+        - पूरी बात बताने के लिए ज़ोर न डालें, और जिसने यह किया उससे ख़ुद जाकर बात या झगड़ा न करें
+        - इस बारे में सोशल मीडिया पर कुछ न लिखें, और दूसरों को न बताएँ
+        {: .dont}
+
+        अगर वे ख़तरे में हैं, तो %emergency% पर कॉल करें। अगर यह पिछले कुछ दिनों में हुआ है, तो इलाज और सबूत के लिए जल्दी करना ज़रूरी है। उनसे कहें कि आप उनके साथ चलेंगे।
+    u18:
+      en: |
+        **If you are an adult, you must report it.** The law says anyone who knows that a child has been sexually abused has to tell the police. You can also call the Child Helpline on %child%.
+
+        - **Don't investigate first.** Listen, write down what they said in their own words, and report
+        - Tell them honestly what you are going to do, and why, before you do it
+        - **If you are under 18 yourself,** don't carry this alone. Help your friend choose an adult to tell, and offer to go with them
+      hi: |
+        **अगर आप बड़े (18 साल या उससे ज़्यादा) हैं, तो आपको इसकी रिपोर्ट करनी ही होगी।** कानून कहता है कि जिसे भी पता हो कि किसी बच्चे के साथ यौन शोषण हुआ है, उसे पुलिस को बताना होगा। आप चाइल्ड हेल्पलाइन %child% पर भी कॉल कर सकते हैं।
+
+        - **पहले ख़ुद जाँच-पड़ताल न करें।** बस सुनें, उन्होंने जो कहा उसे उन्हीं के शब्दों में लिख लें, और रिपोर्ट करें
+        - कुछ भी करने से पहले उन्हें ईमानदारी से बताएँ कि आप क्या करने वाले हैं और क्यों
+        - **अगर आपकी अपनी उम्र भी 18 से कम है,** तो यह बोझ अकेले न उठाएँ। अपने दोस्त को किसी बड़े को बताने में मदद करें, और कहें कि आप उनके साथ चलेंगे
+    adult:
+      en: "What happens next is their decision. Medical care, a police report and a trial are separate choices. Help them see the options and respect what they choose."
+      hi: "आगे क्या करना है, यह उनका फ़ैसला है। इलाज, पुलिस में रिपोर्ट और कोर्ट में केस, ये अलग-अलग फ़ैसले हैं। उन्हें सारे रास्ते समझने में मदद करें, और वे जो भी चुनें, उसका सम्मान करें।"
+    more:
+      - ref: helping
+    choices:
+      - label: { en: "It happened in the last 5 days", hi: "यह पिछले 5 दिनों में हुआ" }
+        go: recent
+      - label: { en: "How does reporting work?", hi: "रिपोर्ट कैसे होती है?" }
+        go: police
+      - label: { en: "I need support too", hi: "मुझे भी सहारे की ज़रूरत है" }
+        go: talk
+
+  # ── 17. Rights in short ─────────────────────────────────────
+  - id: rights
+    title:
+      en: "Your rights, in short"
+      hi: "आपके अधिकार, छोटे में"
+    text:
+      en: |
+        - **Free medical treatment** at every hospital after rape or sexual assault of anyone under 18, with no police report needed first
+        - **Report at any police station,** wherever it happened (Zero FIR), and get a free copy
+        - **A woman officer** writes down your complaint
+        - **A free lawyer** for every woman and every child
+        - **Money from the government** (compensation), even if nobody is convicted
+        - **Your name stays private.** Nobody may publish it
+      hi: |
+        - बलात्कार (rape) के बाद, या 18 साल से कम उम्र के किसी भी बच्चे के साथ यौन हमले के बाद, **हर अस्पताल में मुफ़्त इलाज।** पहले पुलिस में रिपोर्ट करना ज़रूरी नहीं
+        - **किसी भी थाने में रिपोर्ट,** चाहे घटना कहीं भी हुई हो (ज़ीरो FIR), और FIR की मुफ़्त कॉपी
+        - आपकी शिकायत **एक महिला पुलिस अधिकारी** लिखती हैं
+        - हर महिला और हर बच्चे के लिए **मुफ़्त वकील**
+        - **सरकार की तरफ़ से पैसे** (मुआवज़ा), चाहे आरोपी को सज़ा न भी हो
+        - **आपका नाम छिपाकर रखा जाता है।** कोई उसे छाप नहीं सकता
+    more:
+      - ref: law
+      - ref: law-rights
+    choices:
+      - label: { en: "What happens at a hospital?", hi: "अस्पताल में क्या होगा?" }
+        go: medical
+      - label: { en: "How does reporting work?", hi: "रिपोर्ट कैसे होती है?" }
+        go: police
+      - label: { en: "How do I get a free lawyer?", hi: "मुफ़्त वकील कैसे मिलेगा?" }
+        go: lawyer

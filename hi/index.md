@@ -24,6 +24,7 @@ doors:
 
 more_title: "इस साइट पर और क्या है"
 more:
+  - guide
   - online
   - toolkit
   - unsafe-places

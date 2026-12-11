@@ -1,0 +1,12 @@
+{%- comment -%}
+  Turns a piece of guide text into HTML, and each %helpline-id% into the
+  tap-to-call number from _data/helplines.yml.
+  Usage: {% include guide-text.html text=some_text %}
+{%- endcomment -%}
+{%- assign _b = include.text | markdownify -%}
+{%- for _h in site.data.helplines -%}
+{%- capture _tok -%}%{{ _h.id }}%{%- endcapture -%}
+{%- capture _a -%}<a class="tel" href="tel:{{ _h.number }}">{{ _h.number }}</a>{%- endcapture -%}
+{%- assign _b = _b | replace: _tok, _a -%}
+{%- endfor -%}
+{{ _b }}
