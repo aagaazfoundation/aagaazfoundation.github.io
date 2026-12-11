@@ -1,16 +1,35 @@
+{%- comment -%}
+  Usage on the toolkit page:
+    {% include toolkit-list.html %}                  the student booklet's button and its contents
+    {% include toolkit-list.html part="pdf" %}       only the student booklet's button
+    {% include toolkit-list.html part="contents" %}  only the contents
+    {% include toolkit-list.html part="adult" %}     the adult booklet's button, or "coming soon"
+    {% include toolkit-list.html part="flyers" %}    the flyer buttons
+{%- endcomment -%}
 {%- assign t = site.data.ui[page.lang] | default: site.data.ui.en -%}
-{%- if include.part != "flyers" and site.data.toolkit.pdf and site.data.toolkit.pdf != "" %}
-<p><a class="button" href="{{ '/assets/downloads/' | append: site.data.toolkit.pdf | relative_url }}">{{ t.download_pdf }}{% if site.data.toolkit.pdf_size != "" %} · {{ site.data.toolkit.pdf_size }}{% endif %}</a></p>
+{%- assign tk = site.data.toolkit -%}
+{%- if include.part == nil or include.part == "pdf" %}
+{%- if tk.pdf and tk.pdf != "" %}
+<p><a class="button" href="{{ '/assets/downloads/' | append: tk.pdf | relative_url }}">{{ t.download_pdf }}{% if tk.pdf_size != "" %} · {{ tk.pdf_size }}{% endif %}</a></p>
+{%- endif %}
+{%- endif %}
+{%- if include.part == "adult" %}
+{%- if tk.adult_pdf and tk.adult_pdf != "" %}
+<p><a class="button" href="{{ '/assets/downloads/' | append: tk.adult_pdf | relative_url }}">{{ t.download_adult_pdf }}{% if tk.adult_pdf_size and tk.adult_pdf_size != "" %} · {{ tk.adult_pdf_size }}{% endif %}</a></p>
+{%- else %}
+<p class="soon">{{ t.adult_coming }}</p>
+{%- endif %}
 {%- endif %}
 {%- if include.part == "flyers" %}
-{%- assign fl = site.data.toolkit.flyer %}
+{%- assign fl = tk.flyer %}
 <p class="flyer-links">
 {%- if fl.en and fl.en != "" %}<a class="button button--quiet" href="{{ '/assets/downloads/' | append: fl.en | relative_url }}">{{ t.flyer_en }}</a> {% endif %}
 {%- if fl.hi and fl.hi != "" %}<a class="button button--quiet" href="{{ '/assets/downloads/' | append: fl.hi | relative_url }}">{{ t.flyer_hi }}</a>{% endif %}
 </p>
-{%- else %}
+{%- endif %}
+{%- if include.part == nil or include.part == "contents" %}
 <ol class="contents">
-{%- for ch in site.data.toolkit.chapters -%}
+{%- for ch in tk.chapters -%}
   {%- assign doc = site.toolkit | where: "slug", ch.slug | where: "lang", page.lang | first -%}
   {%- assign short = site.pages | where: "toolkit_chapter", ch.slug | where: "lang", page.lang | first -%}
   {%- assign name = ch.title[page.lang] | default: ch.title.en %}

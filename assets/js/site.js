@@ -1,4 +1,4 @@
-/* Aagaaz Foundation. No tracking, no cookies, no storage. Two small jobs only. */
+/* Aagaaz Foundation. No tracking, no cookies, no storage. Three small jobs only. */
 (function () {
   "use strict";
 
@@ -22,7 +22,15 @@
     });
   }
 
-  /* 2. Close the help sheet or the menu when someone taps outside it. */
+  /* 2. PRINT BUTTON on the one-page city sheets. Without this script the button stays
+     hidden, and the browser's own Print still works. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-print]"), function (button) {
+    if (typeof window.print !== "function") { return; }
+    button.hidden = false;
+    button.addEventListener("click", function () { window.print(); });
+  });
+
+  /* 3. Close the help sheet or the menu when someone taps outside it. */
   document.addEventListener("click", function (event) {
     var open = document.querySelectorAll(".helpbar__help[open], .menu[open]");
     Array.prototype.forEach.call(open, function (d) {

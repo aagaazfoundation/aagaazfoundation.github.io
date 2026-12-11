@@ -20,7 +20,7 @@
 <link rel="preload" href="{{ '/assets/fonts/noto-sans-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 </head>
-<body>
+<body{% if page.layout == "city-sheet" %} class="print-sheet"{% endif %}>
 <a class="skip" href="#main">{{ t.skip }}</a>
 {% include header.html %}
 {% include find-strip.html %}

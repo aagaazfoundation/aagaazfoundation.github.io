@@ -52,7 +52,9 @@ read_more: "Read"
 coming_soon: "In the booklet"
 read_short: "Read the short version now"
 read_chapter: "Read this chapter"
-download_pdf: "Download the toolkit (PDF)"
+download_pdf: "Download the student booklet (PDF)"
+download_adult_pdf: "Download the adult booklet (PDF)"
+adult_coming: "Coming soon. Until it is ready, the short pages at the bottom of this page cover the main points."
 flyer_en: "English flyer (PDF)"
 flyer_hi: "Hindi flyer (PDF)"
 
@@ -139,3 +141,24 @@ finder:
   empty_text: "Every place is checked by phone before it appears here, so that nothing on this page is out of date. Until then, the helplines can tell you where to go."
   static_intro: "Choose your district:"
   credits: 'Area names and rough locations come from India Post, OpenStreetMap (<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, ODbL), GeoNames (geonames.org, CC BY 4.0) and Wikidata.'
+
+# One-page city sheets (for example /toolkit/tri-city/). The places come from _data/directory.yml.
+# Keep %NUM%, %DATE%, %FROM%, %TO%, %URL% and %LINK% where they appear: the site fills them in.
+sheet:
+  brand_line: "Where to go and who to call"
+  danger: "In danger right now? Call %NUM%."
+  helplines_title: "Helplines"
+  places_title: "Places that can help"
+  missing: "Not on our list yet. Call %NUM% and ask where to go."
+  rules_title: "Good to know"
+  rule_police: "<strong>Any police station must take your complaint,</strong> wherever it happened."
+  rule_hospital: "<strong>Every hospital, private ones too, must treat you free of cost</strong> after rape, or after sexual assault of anyone under 18. For the medical examination that is used as evidence, go to a government hospital."
+  checked_one: "We checked every place on this sheet by phone on %DATE%. Call before you go if you can, because opening hours change."
+  checked_range: "We checked every place on this sheet by phone between %FROM% and %TO%. Call before you go if you can, because opening hours change."
+  more: "More places, including private hospitals: %URL%"
+  not_helpline: "Aagaaz is not a helpline and cannot respond to emergencies."
+  print: "Print or save as PDF"
+  print_tip: "It fits on one A4 page. To keep a copy on your phone, choose Print, then Save as PDF."
+  same_list: "This sheet is made from the same list as %LINK%, so the two always match."
+  wrong: "If something on this sheet is wrong or out of date, please tell us. Our address is on the %LINK% page."
+  list_none: "There are no city guides yet."
