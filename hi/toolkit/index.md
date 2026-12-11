@@ -19,9 +19,7 @@ last_updated: 2026-12-11
 
 {% include toolkit-list.html part="pdf" %}
 
-**इसमें क्या-क्या है**
-
-{% include toolkit-list.html part="contents" %}
+{% include toolkit-list.html part="contents" fold=true %}
 
 ### बड़ों के लिए (18 साल या उससे ज़्यादा)
 

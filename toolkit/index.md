@@ -18,9 +18,7 @@ A step-by-step guide in English, 28 pages, for students anywhere in India. For t
 
 {% include toolkit-list.html part="pdf" %}
 
-**What's in it**
-
-{% include toolkit-list.html part="contents" %}
+{% include toolkit-list.html part="contents" fold=true %}
 
 ### For adults (18 or older)
 

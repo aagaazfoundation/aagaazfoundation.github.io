@@ -3,6 +3,9 @@
     {% include toolkit-list.html %}                  the student booklet's button and its contents
     {% include toolkit-list.html part="pdf" %}       only the student booklet's button
     {% include toolkit-list.html part="contents" %}  only the contents
+    {% include toolkit-list.html part="contents" fold=true %}
+                                                     the contents, folded under one "See what's in the booklet" line
+                                                     that opens on tap (plain HTML, no script)
     {% include toolkit-list.html part="adult" %}     the adult booklet's button, or "coming soon"
     {% include toolkit-list.html part="flyers" %}    the flyer buttons
 {%- endcomment -%}
@@ -28,6 +31,10 @@
 </p>
 {%- endif %}
 {%- if include.part == nil or include.part == "contents" %}
+{%- if include.fold %}
+<details class="fold">
+<summary>{{ t.see_contents }}</summary>
+{%- endif %}
 <ol class="contents">
 {%- for ch in tk.chapters -%}
   {%- assign doc = site.toolkit | where: "slug", ch.slug | where: "lang", page.lang | first -%}
@@ -46,4 +53,7 @@
   </li>
 {%- endfor %}
 </ol>
+{%- if include.fold %}
+</details>
+{%- endif %}
 {%- endif %}
