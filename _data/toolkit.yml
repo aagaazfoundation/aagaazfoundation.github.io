@@ -13,7 +13,7 @@
 
 # When the finished PDF is ready, put it in assets/downloads/ and write its
 # file name here, for example "aagaaz-toolkit.pdf". The download button then appears.
-pdf: "aagaaz-toolkit.pdf"   # the booklet, in English (added 19 Nov 2026)
+pdf: "aagaaz-toolkit.pdf"   # the booklet, in English (national edition, Dec 2026)
 pdf_size: "700 KB"        # shown next to the button
 
 # The booklet for adults (18 or older). While pdf is "", the toolkit page says it is
@@ -62,7 +62,7 @@ chapters:
   - slug: where-to-go
     mark: "8"
     colour: purple
-    title: { en: "Where to go in the Tri-City", hi: "चंडीगढ़, पंचकूला और मोहाली में कहाँ जाएँ" }
+    title: { en: "Where to go near you", hi: "अपने आस-पास कहाँ जाएँ" }
   - slug: questions
     mark: "9"
     colour: red
