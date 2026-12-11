@@ -217,6 +217,7 @@ entries:
     phone2: "0172-2742999"
     hours: ""
     notes: "Free legal advice by phone at any hour on the first number."
+    notes_hi: "पहले नंबर पर किसी भी समय फ़ोन करके मुफ़्त कानूनी सलाह ली जा सकती है।"
     pin: ""
     todo: "Verified by phone on 20 Nov 2026. Ring again every few months, and when something changes."
     source: "SLSA Chandigarh contact page: https://chandigarh.nalsa.gov.in/contact-us/ (seen 17 Nov 2026). Lists office 0172-2742999 and \"Mobile (24x7 Free Legal Advice)\" 70871 12348."

@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────
+#  ONE-PAGE CITY SHEETS: the rows every sheet has
+#
+#  A city sheet is a printable A4 page of where to go and who to call
+#  in one city (for example /toolkit/tri-city/). It has NO places of its own:
+#  every address and number comes from _data/directory.yml, the same list
+#  as "Find help near you". Change a place there and the sheet changes too.
+#  Only places with a last_verified date are shown, just like on the website.
+#
+#  To add a city, see "Add a city sheet" in guides/HOW-TO-UPDATE.md.
+#
+#  EACH ROW
+#    type             one of the type ids in _data/directory.yml
+#    sector           optional. "government" shows only government places
+#                     (the sheet keeps to free government services; private
+#                     hospitals stay on "Find help near you")
+#    label            optional. The row heading. Without it, the type's own label shows
+#    about            optional. One line under the heading. Without it, the type's own
+#                     "about" line shows, if it has one
+#    show_notes       true = also show each place's notes line
+#    call_if_missing  a helpline id from _data/helplines.yml. If a city has no checked
+#                     place for this row, the sheet says to call this number instead
+# ─────────────────────────────────────────────────────────────
+
+rows:
+  - type: one-stop-centre
+    call_if_missing: women
+
+  - type: hospital
+    sector: government
+    label: { en: "Government hospitals", hi: "सरकारी अस्पताल" }
+    call_if_missing: emergency
+
+  - type: police
+    sector: government
+    label: { en: "Police", hi: "पुलिस (थाना)" }
+    call_if_missing: emergency
+
+  - type: legal-aid
+    sector: government
+    label: { en: "Free legal help", hi: "मुफ़्त कानूनी मदद (विधिक सहायता)" }
+    show_notes: true
+    call_if_missing: legal-aid
+
+  - type: child-rights
+    sector: government
+    label: { en: "Child protection", hi: "बच्चों की सुरक्षा (बाल संरक्षण)" }
+    about: { en: "For anyone under 18.", hi: "18 साल से कम उम्र वालों के लिए।" }
+    call_if_missing: child

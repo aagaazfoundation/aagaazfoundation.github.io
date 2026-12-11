@@ -122,6 +122,17 @@ When a chapter is live and you no longer want the short version, open the short 
 1. Upload the PDF to `assets/downloads`.
 2. In `_data/toolkit.yml`, put its file name after `pdf:` and its size after `pdf_size:`.
 
+### Add a city sheet
+Each city sheet (like the Tri-City one at /toolkit/tri-city/) is one printable page of places and numbers. It is built from the same list as Find help near you, so a number you change in `_data/directory.yml` changes on both.
+1. Add the city's places to `_data/directory.yml` and phone each one first. A place shows only once `last_verified` is filled in. Never guess an address or a number.
+2. Copy `templates/city-sheet-template.md` to `toolkit/` and follow the notes at its top, then do the same for the Hindi version in `hi/toolkit/`.
+3. The Toolkit page lists the new sheet by itself. To print it or save it as a PDF, open the sheet and press **Print or save as PDF**.
+4. Which rows the sheet has (One Stop Centre, hospitals, police, legal help, child protection) is set in `_data/city_sheets.yml`. A row with no checked place for a city says "Not on our list yet" and gives a number to call.
+
+### Add the adult (18+) booklet
+1. Upload the PDF to `assets/downloads`.
+2. In `_data/toolkit.yml`, put its file name after `adult_pdf:` and its size after `adult_pdf_size:`. The Toolkit page stops saying "Coming soon" and shows a download button.
+
 ### Mark the legal review as done
 Open `_config.yml`. Under `legal_review:` set `done: true`, and fill in `reviewer:` and `date:`. Each law page shows who checked it, and search engines are allowed to list the site.
 

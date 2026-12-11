@@ -1,0 +1,141 @@
+---
+layout: default
+---
+{%- comment -%}
+  A one-page city sheet. The page file only names its districts, for example
+    districts: [chandigarh, panchkula, mohali]
+  Rows come from _data/city_sheets.yml, places from _data/directory.yml,
+  numbers from _data/helplines.yml. Nothing is typed in here.
+{%- endcomment -%}
+{%- assign t = site.data.ui[page.lang] | default: site.data.ui.en -%}
+{%- assign s = t.sheet -%}
+{%- assign hi = false -%}{%- if page.lang == "hi" -%}{%- assign hi = true -%}{%- endif -%}
+{%- assign all = site.data.directory.entries -%}
+{%- assign ds = "" | split: "" -%}
+{%- for id in page.districts -%}{%- assign d = site.data.areas.districts | where: "id", id | first -%}{%- if d -%}{%- assign ds = ds | push: d -%}{%- endif -%}{%- endfor -%}
+{%- assign dates = "" | split: "" -%}
+{%- assign sos = site.data.helplines | where: "id", "emergency" | first -%}
+{%- include find-page.html ref="find-help" -%}{%- assign finder = found -%}
+{%- include find-page.html ref="about" -%}{%- assign about = found -%}
+<div class="band citysheet-band">
+  <div class="wrap">
+    {%- include find-page.html ref="toolkit" %}
+    <p class="eyebrow"><a href="{{ found.url | relative_url }}">{{ t.nav.toolkit }}</a></p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.summary %}
+    <p class="band__sub">{{ page.summary }}</p>
+    {%- endif %}
+    <p class="citysheet-tools"><button type="button" class="button" data-print hidden>{{ s.print }}</button></p>
+    <p class="citysheet-tools__tip">{{ s.print_tip }}</p>
+  </div>
+</div>
+<div class="wrap citysheet-wrap">
+<article class="citysheet" lang="{{ page.lang }}" aria-labelledby="citysheet-title">
+  <header class="citysheet__head">
+    <p class="citysheet__brand">{{ t.site_name | default: site.title }}</p>
+    <h2 class="citysheet__title" id="citysheet-title">{{ s.brand_line }}<span class="citysheet__city">{{ page.city }}</span></h2>
+    <p class="citysheet__danger">{{ s.danger | replace: "%NUM%", sos.number }}</p>
+  </header>
+
+  <section class="citysheet__lines" aria-label="{{ s.helplines_title }}">
+    <h3 class="citysheet__h">{{ s.helplines_title }}</h3>
+    <ul class="citysheet__line-list">
+    {%- for h in site.data.helplines %}
+      <li><a class="citysheet__num" href="tel:{{ h.number }}">{{ h.number }}</a> <span><strong>{{ h.name[page.lang] | default: h.name.en }}.</strong> {{ h.note[page.lang] | default: h.note.en }}</span></li>
+    {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="citysheet__places" aria-label="{{ s.places_title }}">
+  <table class="citysheet__table">
+    <thead>
+      <tr>
+        <td class="citysheet__corner"></td>
+        {%- for d in ds %}
+        <th scope="col">{{ d.short[page.lang] | default: d.short.en }}<span class="citysheet__state">{{ d.state[page.lang] | default: d.state.en }}</span></th>
+        {%- endfor %}
+      </tr>
+    </thead>
+    <tbody>
+    {%- for row in site.data.city_sheets.rows %}
+      {%- assign ptype = site.data.directory.types | where: "id", row.type | first %}
+      {%- assign rlabel = row.label[page.lang] | default: row.label.en | default: ptype.label[page.lang] | default: ptype.label.en %}
+      {%- assign rabout = row.about[page.lang] | default: row.about.en | default: ptype.about[page.lang] | default: ptype.about.en %}
+      {%- assign fallback = site.data.helplines | where: "id", row.call_if_missing | first %}
+      <tr>
+        <th scope="row" class="citysheet__row">{{ rlabel }}{% if rabout %}<span class="citysheet__about">{{ rabout }}</span>{% endif %}</th>
+        {%- for d in ds %}
+        {%- assign here = all | where: "district", d.id | where: "type", row.type %}
+        {%- if row.sector %}{% assign here = here | where: "sector", row.sector %}{% endif %}
+        {%- assign n_here = 0 %}
+        <td data-label="{{ d.short[page.lang] | default: d.short.en }}">
+          <ul class="citysheet__cell">
+          {%- for p in here %}
+            {%- include place-visible.html place=p %}
+            {%- if place_show and place_flag == "" %}
+            {%- assign n_here = n_here | plus: 1 %}
+            {%- assign dates = dates | push: p.last_verified %}
+            {%- assign pname = p.name %}{% if hi and p.name_hi and p.name_hi != "" %}{% assign pname = p.name_hi %}{% endif %}
+            {%- assign paddress = p.address %}{% if hi and p.address_hi and p.address_hi != "" %}{% assign paddress = p.address_hi %}{% endif %}
+            {%- assign pnotes = p.notes %}{% if hi and p.notes_hi and p.notes_hi != "" %}{% assign pnotes = p.notes_hi %}{% endif %}
+            {%- assign phours = p.hours %}{% if hi and p.hours_hi and p.hours_hi != "" %}{% assign phours = p.hours_hi %}{% endif %}
+            <li>
+              <strong class="citysheet__name">{{ pname }}</strong><span class="citysheet__sep" aria-hidden="true">, </span><span class="citysheet__addr">{{ paddress }}</span>
+              {%- if phours and phours != "" %}<span class="citysheet__sep" aria-hidden="true">. </span><span class="citysheet__addr">{{ phours }}</span>{% endif %}
+              {%- if p.phone and p.phone != "" %}
+              <span class="citysheet__sep" aria-hidden="true"> · </span><span class="citysheet__tel"><a href="tel:{{ p.phone | remove: ' ' | remove: '-' }}">{{ p.phone }}</a>{% if p.phone2 and p.phone2 != "" %}, <a href="tel:{{ p.phone2 | remove: ' ' | remove: '-' }}">{{ p.phone2 }}</a>{% endif %}</span>
+              {%- endif %}
+              {%- if row.show_notes and pnotes and pnotes != "" %}<span class="citysheet__pnote">{{ pnotes }}</span>{% endif %}
+            </li>
+            {%- endif %}
+          {%- endfor %}
+          {%- if n_here == 0 %}
+            <li class="citysheet__missing">{{ s.missing | replace: "%NUM%", fallback.number }}</li>
+          {%- endif %}
+          </ul>
+        </td>
+        {%- endfor %}
+      </tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+  </section>
+
+  <section class="citysheet__know">
+    <h3 class="citysheet__h">{{ s.rules_title }}</h3>
+    <ul>
+      <li>{{ s.rule_police }}</li>
+      <li>{{ s.rule_hospital }}</li>
+    </ul>
+    {{ content }}
+  </section>
+
+  <footer class="citysheet__foot">
+    {%- assign sorted = dates | sort %}
+    {%- if sorted.size > 0 %}
+    {%- assign d_from = sorted | first | date: "%-d %B %Y" %}
+    {%- assign d_to = sorted | last | date: "%-d %B %Y" %}
+    <p>{% if d_from == d_to %}{{ s.checked_one | replace: "%DATE%", d_from }}{% else %}{{ s.checked_range | replace: "%FROM%", d_from | replace: "%TO%", d_to }}{% endif %}</p>
+    {%- endif %}
+    {%- if finder %}
+    {%- assign finder_url = finder.url | absolute_url | remove: "https://" | remove: "http://" %}
+    <p>{{ s.more | replace: "%URL%", finder_url }}</p>
+    {%- endif %}
+    <p>{{ s.not_helpline }}</p>
+  </footer>
+</article>
+
+<div class="prose citysheet-after">
+  {%- if finder %}
+  {%- capture flink %}<a href="{{ finder.url | relative_url }}">{{ finder.card_title | default: finder.title }}</a>{% endcapture %}
+  <p>{{ s.same_list | replace: "%LINK%", flink }}</p>
+  {%- endif %}
+  {%- if about %}
+  {%- capture alink %}<a href="{{ about.url | relative_url }}">{{ about.title }}</a>{% endcapture %}
+  <p>{{ s.wrong | replace: "%LINK%", alink }}</p>
+  {%- endif %}
+  {%- if page.last_updated %}
+  <p class="updated">{{ t.last_updated }}: <time datetime="{{ page.last_updated | date: '%Y-%m-%d' }}">{{ page.last_updated | date: "%-d %B %Y" }}</time></p>
+  {%- endif %}
+</div>
+</div>

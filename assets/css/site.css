@@ -466,3 +466,82 @@ a.contents__title { color: var(--primary-dark); }
 .guide .say, .guide .dont { margin-top: 0.8rem; }
 :root:lang(hi) .guide__choice { line-height: 1.5; }
 @media print { .guide__bar { display: none; } .guide--live .guide__step[hidden] { display: block !important; } }
+
+/* ── toolkit page: "coming soon" line for a booklet ─── */
+.soon { color: var(--muted); }
+
+/* ── one-page city sheets (/toolkit/tri-city/) ──────── */
+/* On screen: a white box. On a phone each row stacks, with the city named above each place.
+   Printed: one A4 page with nothing else on it. */
+.citysheet-tools { margin: 1rem 0 0; }
+.citysheet-tools .button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.citysheet-tools__tip { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.citysheet-wrap { padding-block: 1.5rem 0; }
+.citysheet { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; line-height: 1.45; }
+.citysheet h2, .citysheet h3 { margin: 0; }
+.citysheet__head { border-bottom: 3px solid var(--primary); padding-bottom: 0.7rem; }
+.citysheet__brand { margin: 0; font-weight: 700; color: var(--primary); font-size: 0.95rem; letter-spacing: 0.02em; }
+.citysheet__title { font-size: 1.45rem; line-height: 1.25; margin-top: 0.15rem; }
+.citysheet__city { display: block; font-size: 1.05rem; color: var(--muted); font-weight: 700; }
+.citysheet__danger { margin: 0.6rem 0 0; font-weight: 700; color: var(--no); font-size: 1.1rem; }
+.citysheet__h { font-size: 1rem; text-transform: none; margin: 1.1rem 0 0.5rem; }
+.citysheet__line-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem 1.2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.citysheet__line-list li { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.5rem; align-items: baseline; font-size: 0.92rem; }
+.citysheet__num { font-weight: 700; font-size: 1.15rem; color: var(--primary-dark); text-decoration: none; font-variant-numeric: tabular-nums; }
+.citysheet__places { margin-top: 1.1rem; }
+.citysheet__table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.citysheet__table th, .citysheet__table td { text-align: start; vertical-align: top; padding: 0.55rem 0.6rem; border: 1px solid var(--line); }
+.citysheet__table thead th { background: var(--highlight); font-size: 1rem; }
+.citysheet__state { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.citysheet__corner { border: 0 !important; }
+.citysheet__row { background: var(--page); width: 20%; }
+.citysheet__about { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
+.citysheet__cell { list-style: none; margin: 0; padding: 0; }
+.citysheet__cell li + li { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--line); }
+.citysheet__name, .citysheet__addr, .citysheet__tel, .citysheet__pnote { display: block; }
+.citysheet__sep { display: none; }
+.citysheet__tel a { font-weight: 700; font-variant-numeric: tabular-nums; }
+.citysheet__pnote { color: var(--muted); font-size: 0.85rem; }
+.citysheet__missing { color: var(--muted); font-style: italic; }
+.citysheet__know ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.citysheet__know li + li { margin-top: 0.3rem; }
+.citysheet__know p { margin: 0.5rem 0 0; font-size: 0.92rem; }
+.citysheet__foot { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.citysheet__foot p { margin: 0.2rem 0 0; }
+.citysheet-after { padding-top: 1.25rem; }
+@media (max-width: 44rem) {
+  .citysheet__table thead { display: none; }
+  .citysheet__table, .citysheet__table tbody, .citysheet__table tr, .citysheet__table th, .citysheet__table td { display: block; width: 100%; }
+  .citysheet__table tr { margin-top: 0.9rem; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .citysheet__table th, .citysheet__table td { border: 0; }
+  .citysheet__table td + td, .citysheet__table th + td { border-top: 1px solid var(--line); }
+  .citysheet__table td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--primary); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.2rem; }
+}
+@media print {
+  @page { size: A4; margin: 9mm; }
+  .print-sheet { background: #fff; padding: 0; font-size: 8.6pt; }
+  .print-sheet .skip, .print-sheet .site-header, .print-sheet .find-strip, .print-sheet .citysheet-band,
+  .print-sheet .citysheet-after, .print-sheet .site-footer, .print-sheet .helpbar, .print-sheet .side { display: none !important; }
+  .print-sheet main, .print-sheet .wrap, .print-sheet .citysheet-wrap { display: block; max-width: none; margin: 0; padding: 0; background: #fff; }
+  .print-sheet .citysheet { border: 0; border-radius: 0; padding: 0; font-size: 8.6pt; line-height: 1.3; }
+  .print-sheet .citysheet a { color: inherit; text-decoration: none; }
+  .print-sheet .citysheet__title { font-size: 15pt; }
+  .print-sheet .citysheet__city { font-size: 10.5pt; }
+  .print-sheet .citysheet__danger { font-size: 10.5pt; margin-top: 3pt; }
+  .print-sheet .citysheet__h { font-size: 9.5pt; margin: 7pt 0 3pt; }
+  .print-sheet .citysheet__line-list { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2pt 10pt; }
+  .print-sheet .citysheet__line-list li { font-size: 7.6pt; line-height: 1.22; grid-template-columns: 31pt 1fr; gap: 3pt; }
+  .print-sheet .citysheet__num { font-size: 10.5pt; }
+  .print-sheet .citysheet__places { margin-top: 7pt; }
+  .print-sheet .citysheet__table { font-size: 8pt; line-height: 1.25; }
+  .print-sheet .citysheet__table th, .print-sheet .citysheet__table td { padding: 3pt 4pt; }
+  .print-sheet .citysheet__table thead th { font-size: 9pt; }
+  .print-sheet .citysheet__about, .print-sheet .citysheet__state, .print-sheet .citysheet__pnote { font-size: 7.4pt; }
+  .print-sheet .citysheet__cell li + li { margin-top: 2.5pt; padding-top: 2.5pt; }
+  .print-sheet .citysheet__name, .print-sheet .citysheet__addr, .print-sheet .citysheet__tel { display: inline; }
+  .print-sheet .citysheet__sep { display: inline; }
+  .print-sheet .citysheet__row { width: 15%; }
+  .print-sheet .citysheet__know ul, .print-sheet .citysheet__know p { font-size: 8.2pt; }
+  .print-sheet .citysheet__foot { font-size: 7.6pt; margin-top: 6pt; padding-top: 4pt; }
+  .print-sheet .citysheet__table tr, .print-sheet .citysheet__table td { break-inside: avoid; }
+}
