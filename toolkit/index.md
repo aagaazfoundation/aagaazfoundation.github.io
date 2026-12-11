@@ -14,7 +14,7 @@ The Aagaaz Navigation Toolkit has two parts. The booklets explain what to do and
 
 ### For school and college students
 
-A step-by-step guide in English, 28 pages. Its pages on where to go list places in Chandigarh, Panchkula and Mohali. A version for students anywhere in India is being made.
+A step-by-step guide in English, 28 pages, for students anywhere in India. For the addresses and phone numbers of places near you, see the local guides by city below.
 
 {% include toolkit-list.html part="pdf" %}
 
