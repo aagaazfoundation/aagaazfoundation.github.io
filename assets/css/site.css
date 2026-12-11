@@ -428,3 +428,41 @@ a.contents__title { color: var(--primary-dark); }
 .hero__find .button { gap: 0.6rem; background: var(--find); }
 .hero__find .button:hover { background: var(--find-dark); }
 @media print { .find-strip { display: none; } }
+
+/* ── step-by-step guide (/guide/) ───────────────────── */
+/* Without JavaScript every step is listed one after another.
+   With JavaScript (guide--live) one step shows at a time inside a white box. */
+.guide { margin-top: 1.5rem; }
+.guide__step { scroll-margin-top: 1rem; }
+.guide__step + .guide__step { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.guide--live .guide__step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.15rem 1.3rem; margin-top: 0; }
+.guide--live .guide__step + .guide__step { margin-top: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.prose .guide__step h2 { margin-top: 0; padding-top: 0; border-top: 0; font-size: 1.35rem; }
+.guide__step h2:focus { outline: none; }
+.guide__step h2:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.guide__step > * + * { margin-top: 0.9rem; }
+.guide__text > * + *, .guide__step .for-u18 > * + *, .guide__step .for-adult > * + * { margin-top: 0.8rem; }
+.guide__step--ask .guide__text { color: var(--muted); }
+.guide__next { font-weight: 700; padding-top: 0.4rem; }
+.prose ul.guide__choices { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+.prose ul.guide__choices > li { padding: 0; margin: 0; }
+.prose ul.guide__choices > li::before { content: none; }
+.guide__choice { display: flex; align-items: center; min-height: 3.1rem; padding: 0.65rem 1.05rem; border: 1px solid var(--primary); border-radius: 12px; background: var(--bg); color: var(--primary-dark); font-weight: 700; line-height: 1.35; text-decoration: none; }
+.guide__choice::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-left: auto; padding-left: 0; border-top: 2.5px solid currentColor; border-right: 2.5px solid currentColor; transform: rotate(45deg); translate: -0.15rem 0; }
+.guide__choice > * { margin-right: 0.8rem; }
+.guide__choice:hover { background: var(--highlight); }
+.guide__step--ask .guide__choice { background: var(--highlight); border-color: var(--highlight-line); color: var(--ink); }
+.guide__step--ask .guide__choice:hover { border-color: var(--primary); }
+.prose ul.guide__more { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+.prose ul.guide__more > li { padding: 0; margin: 0; }
+.prose ul.guide__more > li::before { content: none; }
+.guide__more a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--find); }
+.guide__more a svg { flex: none; }
+.guide__bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; min-height: 2.75rem; }
+.guide__tool { font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0.4rem 0.95rem; border-radius: 999px; border: 1px solid var(--primary); background: var(--bg); color: var(--primary-dark); cursor: pointer; }
+.guide__tool:hover { background: var(--page); }
+.guide__tool--quiet { border-color: transparent; background: transparent; text-decoration: underline; font-weight: 400; color: var(--ink); }
+.guide__step .tel { font-size: 1.05em; }
+.guide .say, .guide .dont { margin-top: 0.8rem; }
+:root:lang(hi) .guide__choice { line-height: 1.5; }
+@media print { .guide__bar { display: none; } .guide--live .guide__step[hidden] { display: block !important; } }

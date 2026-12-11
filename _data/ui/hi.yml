@@ -15,6 +15,7 @@ home_label: "आग़ाज़ फ़ाउंडेशन, होम पेज
 nav:
   home: "होम"
   first-steps: "सबसे पहले क्या करें"
+  guide: "कदम-दर-कदम गाइड"
   find-help: "पास में मदद"
   law: "कानून क्या कहता है"
   online: "ऑनलाइन उत्पीड़न"
@@ -80,6 +81,12 @@ footer_about: "हमारे बारे में और संपर्क"
 languages_label: "भाषा"
 other_lang_cta: "Read in English"
 other_lang_code: en
+
+# कदम-दर-कदम गाइड (/hi/guide/)। गाइड के अपने शब्द _data/guide.yml में हैं
+guide:
+  back: "पीछे जाएँ"
+  restart: "शुरू से"
+  next_title: "अब आगे आप क्या करना चाहते हैं?"
 
 # "अपने पास मदद ढूँढें" पेज
 finder:

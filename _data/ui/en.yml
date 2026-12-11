@@ -11,6 +11,7 @@ home_label: "Aagaaz Foundation, home"
 nav:
   home: "Home"
   first-steps: "What to do first"
+  guide: "Step-by-step guide"
   find-help: "Find help"
   law: "Know the law"
   online: "Online abuse"
@@ -76,6 +77,12 @@ footer_about: "About and contact"
 languages_label: "Language"
 other_lang_cta: "हिन्दी में पढ़ें"
 other_lang_code: hi
+
+# Step-by-step guide (/guide/). The guide's own words are in _data/guide.yml
+guide:
+  back: "Back"
+  restart: "Start again"
+  next_title: "What would you like to do next?"
 
 # "Find help near you" page
 finder:

@@ -22,6 +22,7 @@ doors:
 
 more_title: "Also on this site"
 more:
+  - guide
   - online
   - toolkit
   - unsafe-places
