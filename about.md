@@ -4,7 +4,7 @@ ref: about
 permalink: /about/
 colour: blue
 summary: "Who is behind Aagaaz, why it started, and how to get in touch."
-last_updated: 2026-11-19
+last_updated: 2026-12-12
 ---
 
 ## Who we are
@@ -18,7 +18,7 @@ Aagaaz means "a beginning". The aim is simple: from awareness to action.
 ## What we do
 
 - **This website,** with short, plain-language pages on what to do and what the law says
-- **A navigation toolkit** for Chandigarh, Panchkula and Mohali, which you can [download from the Toolkit page](/toolkit/)
+- **A navigation toolkit,** which you can [download from the Toolkit page](/toolkit/)
 - **Workshops,** run with a counsellor in the room
 
 ## What we are not
