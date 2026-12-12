@@ -4,7 +4,7 @@ ref: unsafe-places
 permalink: /unsafe-places/
 colour: green
 summary: "A dark lane, a broken streetlight, high bushes. Tell us, and we will take it to the municipality."
-last_updated: 2026-11-20
+last_updated: 2026-12-12
 ---
 
 {% assign uf = site.unsafe_places %}
@@ -31,4 +31,4 @@ Dark or empty lanes, broken streetlights, bushes or walls that block the view, a
 
 ## What happens next
 
-We read every report and remove anything personal. We check the places with NGOs and take the report to the municipal corporations of Chandigarh, Panchkula and Mohali.
+We read every report and remove anything personal. We check the places with NGOs and take the report to the local municipal corporation.

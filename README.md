@@ -1,6 +1,6 @@
 # Aagaaz Foundation website
 
-From awareness to action. Information on sexual violence awareness and survivor support for Chandigarh, Panchkula and Mohali.
+From awareness to action. Information on sexual violence awareness and survivor support in India.
 
 Start with the guides:
 
