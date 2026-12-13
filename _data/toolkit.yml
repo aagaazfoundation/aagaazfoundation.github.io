@@ -18,8 +18,8 @@ pdf_size: "700 KB"        # shown next to the button
 
 # The booklet for adults (18 or older). While pdf is "", the toolkit page says it is
 # coming soon. When it is ready, put the PDF in assets/downloads/ and write its file name here.
-adult_pdf: ""
-adult_pdf_size: ""
+adult_pdf: "aagaaz-toolkit-adults.pdf"   # the booklet for adults, in English (Dec 2026)
+adult_pdf_size: "100 KB"
 
 # The printable A5 flyers. Leave a line empty ("") to hide that button.
 flyer:
