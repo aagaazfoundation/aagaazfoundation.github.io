@@ -28,7 +28,6 @@ more:
   - online
   - toolkit
   - unsafe-places
-  - workshops
   - about
 ---
 
